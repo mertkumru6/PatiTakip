@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card custom-card mt-4">
+            <div class="card-header card-header-primary text-center">
+                <h4 class="mb-0"><i class="bi bi-pencil-square me-2 text-warning"></i>Kediyi Düzenle: {{ cat.name }}</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="" method="post" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.name.label(class="form-label") }}
+                        {{ form.name(class="form-control") }}
+                        {% for error in form.name.errors %}
+                        <span class="text-danger small">[{{ error }}]</span>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.age.label(class="form-label") }}
+                        {{ form.age(class="form-control") }}
+                        {% for error in form.age.errors %}
+                        <span class="text-danger small">[{{ error }}]</span>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.breed.label(class="form-label") }}
+                        {{ form.breed(class="form-control") }}
+                        {% for error in form.breed.errors %}
+                        <span class="text-danger small">[{{ error }}]</span>
+                        {% endfor %}
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">Güncelle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

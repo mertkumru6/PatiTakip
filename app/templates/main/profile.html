@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card custom-card mt-5">
+            <div class="card-header card-header-success text-center">
+                <h4 class="mb-0"><i class="bi bi-person-badge me-2"></i>Kullanıcı Profili</h4>
+            </div>
+            <div class="card-body p-4 text-center">
+                <i class="bi bi-person-circle display-1 text-secondary mb-3"></i>
+                <h3 class="fw-bold">{{ current_user.username }}</h3>
+                <p class="text-muted">{{ current_user.email }}</p>
+                
+                <hr class="my-4">
+                
+                <div class="row text-center mb-4">
+                    <div class="col-6 border-end">
+                        <h4 class="text-primary fw-bold">{{ current_user.cats|length }}</h4>
+                        <span class="text-muted small text-uppercase">Kedi</span>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success fw-bold">{{ current_user.inventory_items|length }}</h4>
+                        <span class="text-muted small text-uppercase">Stok</span>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('auth.change_password') }}" class="btn btn-outline-primary"><i class="bi bi-key me-1"></i>Şifre Değiştir</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

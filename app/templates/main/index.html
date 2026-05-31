@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="row mb-5">
+    <div class="col-12 d-flex justify-content-between align-items-center bg-white p-4 rounded shadow-sm">
+        <h2 class="mb-0 fw-bold"><i class="bi bi-speedometer2 text-primary me-2"></i>Kontrol Paneli</h2>
+        <div>
+            <a href="{{ url_for('main.add_cat') }}" class="btn btn-primary me-2"><i class="bi bi-plus-circle me-1"></i>Kedi Ekle</a>
+            <a href="{{ url_for('main.add_inventory') }}" class="btn btn-success"><i class="bi bi-plus-circle me-1"></i>Stok Ekle</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Kedilerim -->
+    <div class="col-md-12 mb-4">
+        <h4 class="mb-3 border-bottom pb-2"><i class="bi bi-heart-fill text-danger me-2"></i>Kedilerim</h4>
+        {% if current_user.cats %}
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for cat in current_user.cats %}
+                    <div class="col">
+                        <div class="card custom-card h-100">
+                            <div class="card-img-wrapper">
+                                <img src="https://placecats.com/300/200?position=center&random={{ cat.id }}" class="card-img-top-custom" alt="Kedi Resmi">
+                            </div>
+                            <div class="card-header bg-primary text-white d-flex align-items-center rounded-0 border-0">
+                                <h5 class="mb-0 fw-bold">{{ cat.name }}</h5>
+                            </div>
+                            <div class="card-body bg-light">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2"><i class="bi bi-tag-fill text-muted me-2"></i> <strong>Cins:</strong> {{ cat.breed if cat.breed else 'Belirtilmedi' }}</li>
+                                    <li><i class="bi bi-calendar-check-fill text-muted me-2"></i> <strong>Yaş:</strong> {{ cat.age if cat.age else 'Belirtilmedi' }}</li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-light border-0 text-end pb-3">
+                                <a href="{{ url_for('main.edit_cat', cat_id=cat.id) }}" class="btn btn-sm btn-outline-primary rounded-pill me-1"><i class="bi bi-pencil"></i> Düzenle</a>
+                                <form action="{{ url_for('main.delete_cat', cat_id=cat.id) }}" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill" onclick="return confirm('Bu kediyi silmek istediğinize emin misiniz?');"><i class="bi bi-trash"></i> Sil</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-secondary text-center py-4 rounded shadow-sm">
+                <i class="bi bi-info-circle fs-3 d-block mb-2 text-muted"></i>
+                <p class="mb-0">Henüz hiç kedi eklemediniz.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-3">
+    <!-- Envanterim -->
+    <div class="col-md-12 mb-4">
+        <h4 class="mb-3 border-bottom pb-2"><i class="bi bi-box-seam-fill text-success me-2"></i>Envanter / Stok</h4>
+        {% if current_user.inventory_items %}
+            <div class="row row-cols-1 row-cols-md-4 g-4">
+                {% for item in current_user.inventory_items %}
+                    <div class="col">
+                        <div class="card custom-card h-100 border-success border-top border-4">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">{{ item.item_name }}</h5>
+                                {% if item.item_type %}
+                                    <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill">{{ item.item_type }}</span>
+                                {% endif %}
+                                <div class="mb-3">
+                                    {% if item.item_type and 'kum' in item.item_type|lower %}
+                                        <i class="bi bi-box-seam display-3 text-warning drop-shadow"></i>
+                                    {% elif item.item_type and 'mama' in item.item_type|lower %}
+                                        <i class="bi bi-bag-heart-fill display-3 text-warning drop-shadow"></i>
+                                    {% elif item.item_type and 'yaş' in item.item_type|lower %}
+                                        <i class="bi bi-cup-hot-fill display-3 text-warning drop-shadow"></i>
+                                    {% else %}
+                                        <i class="bi bi-stars display-3 text-warning drop-shadow"></i>
+                                    {% endif %}
+                                </div>
+                                <h2 class="display-5 text-success fw-bold mb-0">{{ item.quantity }}</h2>
+                                <p class="text-muted small text-uppercase">Adet / Birim</p>
+                                <div class="mt-3 border-top pt-3">
+                                    <a href="{{ url_for('main.edit_inventory', item_id=item.id) }}" class="btn btn-sm btn-outline-success rounded-pill me-1"><i class="bi bi-pencil"></i></a>
+                                    <form action="{{ url_for('main.delete_inventory', item_id=item.id) }}" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill" onclick="return confirm('Bu stoku silmek istediğinize emin misiniz?');"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-secondary text-center py-4 rounded shadow-sm">
+                <i class="bi bi-box fs-3 d-block mb-2 text-muted"></i>
+                <p class="mb-0">Henüz hiç stok kalemi eklemediniz.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+
+{% endblock %}

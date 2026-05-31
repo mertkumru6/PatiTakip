@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card custom-card mt-4">
+            <div class="card-header card-header-success text-center">
+                <h4 class="mb-0"><i class="bi bi-box-seam me-2 text-warning"></i>Yeni Stok Ekle</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="" method="post" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.item_name.label(class="form-label") }}
+                        {{ form.item_name(class="form-control") }}
+                        {% for error in form.item_name.errors %}
+                        <span class="text-danger small">[{{ error }}]</span>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.quantity.label(class="form-label") }}
+                        {{ form.quantity(class="form-control") }}
+                        {% for error in form.quantity.errors %}
+                        <span class="text-danger small">[{{ error }}]</span>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.item_type.label(class="form-label") }}
+                        {{ form.item_type(class="form-control", placeholder="Örn: Mama, Kum, Oyuncak") }}
+                        {% for error in form.item_type.errors %}
+                        <span class="text-danger small">[{{ error }}]</span>
+                        {% endfor %}
+                    </div>
+                    <div class="d-grid mt-4">
+                        {{ form.submit(class="btn btn-success btn-lg") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
